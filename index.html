@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanyar Gasan Pian — Usaha Sosial Sirkular Banjarmasin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: linear-gradient(135deg, #024542 0%, #0E6045 35%, #2A8259 70%, #4CA46A 100%);
+      --card-mint: linear-gradient(135deg, #D1F2CB 0%, #9FE0A2 55%, #85CE90 100%);
+      --card-forest: linear-gradient(145deg, #164B3A 0%, #103B2E 100%);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      background-attachment: fixed;
+      color: #FFFFFF;
+      min-height: 100vh;
+    }
+
+    .card-mint {
+      background: var(--card-mint);
+      color: #0C3B2E;
+      box-shadow: 0 12px 30px rgba(2, 69, 66, 0.22);
+    }
+
+    .card-mint-sub {
+      color: #1D5241;
+    }
+
+    .card-forest {
+      background: var(--card-forest);
+      border: 1px solid rgba(204, 240, 198, 0.2);
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(2, 35, 32, 0.28);
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+    }
+
+    .nav-glass {
+      background: rgba(2, 69, 66, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(204, 240, 198, 0.18);
+    }
+
+    .tab-active {
+      background: var(--card-mint);
+      color: #0C3B2E;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .qr-btn-active {
+      background: var(--card-mint);
+      color: #0C3B2E;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* Subtle fade-in for modals */
+    .modal-backdrop {
+      background: rgba(2, 38, 35, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#9FE0A2] selection:text-[#0C3B2E]">
+
+  <!-- 1. NAVBAR STICKY -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Pill -->
+        <a href="#beranda" class="badge-glass inline-flex items-center gap-2.5 px-4 py-2 rounded-full font-extrabold text-sm sm:text-base tracking-tight hover:bg-white/20 transition">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#9FE0A2] shadow-[0_0_8px_#9FE0A2]"></span>
+          Hanyar Gasan Pian
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#E6F4EA]">
+          <a href="#tentang" class="hover:text-[#D1F2CB] transition">Tentang</a>
+          <a href="#produk" class="hover:text-[#D1F2CB] transition">Produk</a>
+          <a href="#impact-tag" class="hover:text-[#D1F2CB] transition">Impact Tag</a>
+          <a href="#donasi" class="hover:text-[#D1F2CB] transition">Donasi</a>
+          <a href="#workshop" class="hover:text-[#D1F2CB] transition">Workshop</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openModal('donateModal')" class="px-4 py-2.5 rounded-full text-sm font-semibold text-white border border-[#CCF0C6]/40 hover:bg-white/10 transition">
+            Donasikan Barang
+          </button>
+          <a href="#produk" class="card-mint px-5 py-2.5 rounded-full text-sm font-bold hover:brightness-105 transition">
+            Belanja Koleksi
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobileMenuBtn" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-xl border border-white/25 text-white hover:bg-white/10 transition">
+          <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-6 pt-2 space-y-3 border-t border-white/10 bg-[#024542]/95">
+      <div class="flex flex-col space-y-2 text-[#E6F4EA] font-medium">
+        <a href="#tentang" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Tentang</a>
+        <a href="#produk" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Produk</a>
+        <a href="#impact-tag" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Impact Tag</a>
+        <a href="#donasi" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Donasi</a>
+        <a href="#workshop" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Workshop</a>
+      </div>
+      <div class="pt-2 flex flex-col gap-2.5">
+        <button onclick="openModal('donateModal'); closeMobileMenu();" class="w-full py-3 rounded-full text-sm font-semibold text-white border border-[#CCF0C6]/40 hover:bg-white/10 transition">
+          Donasikan Barang
+        </button>
+        <a href="#produk" class="mobile-link w-full text-center card-mint py-3 rounded-full text-sm font-bold">
+          Belanja Koleksi
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="badge-glass inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide">
+            <span>🌿</span>
+            <span>Usaha Sosial Sirkular • Banjarmasin</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+            Hanyar Gasan Pian
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#E6F4EA] leading-relaxed max-w-2xl">
+            Memberi kesempatan kedua. Barang lama, rasa baru, untuk sesama. Dibersihkan higienis, diperbaiki estetik dengan sentuhan sasirangan, lalu dijual terjangkau untuk mendukung aksi sosial nyata di Banjarmasin.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#produk" class="card-mint px-7 py-3.5 rounded-full text-sm sm:text-base font-bold hover:brightness-105 transition inline-flex items-center gap-2">
+              Lihat Koleksi Restorasi
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <button onclick="openModal('donateModal')" class="px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white border border-white/40 hover:bg-white/10 transition">
+              Titip / Donasi Barang
+            </button>
+          </div>
+
+          <!-- 2 Mini Stat Cards -->
+          <div class="grid grid-cols-2 gap-4 max-w-md pt-3">
+            <div class="card-forest rounded-2xl p-5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">360</div>
+              <div class="text-xs sm:text-sm text-[#E6F4EA]/90 mt-1">Barang / Tahun</div>
+            </div>
+            <div class="card-mint rounded-2xl p-5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#0C3B2E]">Rp55rb</div>
+              <div class="text-xs sm:text-sm card-mint-sub font-semibold mt-1">Mulai Dari</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-[2rem] overflow-hidden border border-[#CCF0C6]/30 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1000&q=80"
+              alt="Tumpukan pakaian dan kain restorasi rapi di Hanyar Gasan Pian"
+              class="w-full h-[420px] sm:h-[480px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#024542]/80 via-transparent to-transparent"></div>
+
+            <!-- Floating Badge -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TIGA TANTANGAN UTAMA (4 KOLOM) -->
+    <section id="tentang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-2xl mb-10">
+        <span class="badge-glass inline-block px-3.5 py-1 rounded-full text-xs font-semibold mb-3">Mengapa Kami Hadir</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tiga Tantangan di Sekitar Pian</h2>
+        <p class="text-[#E6F4EA] mt-3">Dari lemari yang penuh sampai kebutuhan sosial yang terus berjalan, kami ubah masalah jadi peluang kebaikan bersama.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Mint Card 1 -->
+        <div class="card-mint rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0C3B2E]/10 flex items-center justify-center text-xl mb-4">🧺</div>
+            <h3 class="text-xl font-extrabold mb-2">Barang Terbuang</h3>
+            <p class="text-sm card-mint-sub leading-relaxed">
+              Banyak pakaian, perabotan, dan mainan layak pakai berakhir di tempat sampah rumah tangga karena tak tahu harus dikemanakan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mint Card 2 -->
+        <div class="card-mint rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0C3B2E]/10 flex items-center justify-center text-xl mb-4">📦</div>
+            <h3 class="text-xl font-extrabold mb-2">Donasi Kurang Layak</h3>
+            <p class="text-sm card-mint-sub leading-relaxed">
+              Sebagian barang sumbangan datang dalam kondisi kusam atau rusak ringan, sehingga menyulitkan penerima untuk langsung memakainya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mint Card 3 -->
+        <div class="card-mint rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-[#0C3B2E]/10 flex items-center justify-center text-xl mb-4">📉</div>
+            <h3 class="text-xl font-extrabold mb-2">Dana Tidak Stabil</h3>
+            <p class="text-sm card-mint-sub leading-relaxed">
+              Aksi sosial komunitas sering bergantung pada donasi musiman. Penjualan sirkular menciptakan sumber dana yang lebih berkelanjutan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dark Highlight Stat Card -->
+        <div class="card-forest rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#9FE0A2] mb-3">Fakta Konsumen</span>
+            <div class="text-5xl font-extrabold text-white tracking-tight">49,4%</div>
+          </div>
+          <p class="text-sm text-[#E6F4EA] leading-relaxed mt-5">
+            responden survei GoodStats (2022) pernah membeli fesyen bekas. Pasar barang restorasi makin diminati dan dipercaya!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EMPAT LINI PRODUK UTAMA -->
+    <section id="produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="badge-glass inline-block px-3.5 py-1 rounded-full text-xs font-semibold mb-3">Koleksi Pilihan</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Empat Lini Produk Utama</h2>
+          <p class="text-[#E6F4EA] mt-2">Klik tiap kartu untuk melihat proses restorasi higienis dan langsung memesan, Pian.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori produk">
+          <button class="filter-tab tab-active px-4 py-2 rounded-full text-sm transition" data-filter="semua">Semua</button>
+          <button class="filter-tab badge-glass px-4 py-2 rounded-full text-sm transition hover:bg-white/20" data-filter="pakaian">Pakaian</button>
+          <button class="filter-tab badge-glass px-4 py-2 rounded-full text-sm transition hover:bg-white/20" data-filter="perabotan">Perabotan</button>
+          <button class="filter-tab badge-glass px-4 py-2 rounded-full text-sm transition hover:bg-white/20" data-filter="boneka">Boneka</button>
+          <button class="filter-tab badge-glass px-4 py-2 rounded-full text-sm transition hover:bg-white/20" data-filter="zero-waste">Zero Waste</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. IMPACT TAG (QR) INTERAKTIF -->
+    <section id="impact-tag" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="card-forest rounded-[2rem] p-6 sm:p-10 lg:p-12">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Explanation -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="badge-glass inline-block px-3.5 py-1 rounded-full text-xs font-semibold">Transparansi Penuh</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Impact Tag (QR) Interaktif</h2>
+            <p class="text-[#E6F4EA] leading-relaxed">
+              Setiap produk dilengkapi tanda khas motif <strong>sasirangan</strong> dengan kode QR unik. Cukup pindai, Pian bisa melihat dari mana barang berasal, siapa pengrajin yang merestorasi, serta laporan dampak bulanan yang kami bagikan secara terbuka.
+            </p>
+
+            <div class="space-y-2.5 pt-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#9FE0A2]">Coba klik kode QR di bawah ini:</p>
+              <div class="flex flex-wrap gap-3">
+                <button data-qr="#HGP-W014" class="qr-btn qr-btn-active px-5 py-2.5 rounded-full text-sm border border-[#CCF0C6]/35 transition">#HGP-W014</button>
+                <button data-qr="#HGP-H003" class="qr-btn px-5 py-2.5 rounded-full text-sm border border-[#CCF0C6]/35 text-white hover:bg-white/10 transition">#HGP-H003</button>
+                <button data-qr="#HGP-T009" class="qr-btn px-5 py-2.5 rounded-full text-sm border border-[#CCF0C6]/35 text-white hover:bg-white/10 transition">#HGP-T009</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dynamic Preview Card -->
+          <div class="lg:col-span-6">
+            <div class="card-mint rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+              <!-- Subtle Sasirangan wave accent -->
+              <div class="absolute top-0 right-0 w-36 h-36 bg-[#0C3B2E]/5 rounded-bl-full pointer-events-none"></div>
+
+              <div class="flex items-start justify-between gap-4 border-b border-[#0C3B2E]/15 pb-4 mb-5">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider card-mint-sub">Pratinjau Impact Tag</span>
+                  <h3 id="qrCodeTitle" class="text-2xl font-extrabold text-[#0C3B2E] mt-0.5">#HGP-W014</h3>
+                  <p id="qrItemName" class="text-sm font-semibold card-mint-sub">Kemeja Flanel Aksen Sasirangan</p>
+                </div>
+                <div class="w-16 h-16 rounded-2xl bg-[#0C3B2E] text-[#D1F2CB] flex items-center justify-center shrink-0">
+                  <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-sm mb-5">
+                <div class="bg-white/45 rounded-2xl p-3.5">
+                  <span class="block text-xs card-mint-sub font-medium">Titik Donasi</span>
+                  <span id="qrDonationPoint" class="font-bold text-[#0C3B2E]">Drop Box Kampus ULM Banjarmasin</span>
+                </div>
+                <div class=>
+                  <span </span>
+                  <span id="qrArtisan" class="font-bold text-[#0C3B2E]"</span>
+                </div>
+              </div>
+
+              <div class="bg-[#0C3B2E] text-white rounded-2xl p-4 mb-4 flex items-center justify-between gap-3">
+                <span class="text-xs sm:text-sm text-[#D1F2CB]">Lantai Donasi Sosial</span>
+                <span id="qrSocialFloor" class="font-extrabold text-sm sm:text-base text-[#9FE0A2]">Min. Rp1.000 / barang</span>
+              </div>
+
+              <p id="qrStory" class="text-sm card-mint-sub leading-relaxed italic">
+                “Kemeja ini awalnya tersimpan lama di lemari mahasiswa. Setelah dicuci uap higienis dan ditambah saku aksen sasirangan hijau, siap menemani hari kerja atau kuliah Pian!”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARA KERJA & DONASI (3 LANGKAH) -->
+    <section id="donasi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="badge-glass inline-block px-3.5 py-1 rounded-full text-xs font-semibold mb-3">Alur Sederhana</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Cara Kerja & Donasi</h2>
+        <p class="text-[#E6F4EA] mt-3">Dari barang tak terpakai di rumah Pian hingga menjadi manfaat nyata bagi sesama.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="card-mint rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-[#0C3B2E] text-[#D1F2CB] font-extrabold text-xl flex items-center justify-center mb-5">1</div>
+          <h3 class="text-xl font-extrabold mb-2">Titip atau Minta Jemput</h3>
+          <p class="text-sm card-mint-sub leading-relaxed">
+            Serahkan barang layak pakai melalui drop box di <strong>kampus</strong>, <strong>perumahan RT/RW</strong>, <strong>komunitas warga</strong>, atau hubungi kami lewat <strong>WhatsApp</strong> untuk penjemputan.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card-mint rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-[#0C3B2E] text-[#D1F2CB] font-extrabold text-xl flex items-center justify-center mb-5">2</div>
+          <h3 class="text-xl font-extrabold mb-2">Sortir & Restorasi</h3>
+          <p class="text-sm card-mint-sub leading-relaxed">
+            Tim kami memilah kualitas, membersihkan secara higienis, memperbaiki bagian rusak, dan memberi sentuhan estetik sasirangan plus <strong>Impact Tag (QR)</strong>.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card-mint rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-[#0C3B2E] text-[#D1F2CB] font-extrabold text-xl flex items-center justify-center mb-5">3</div>
+          <h3 class="text-xl font-extrabold mb-2">Terjual & Berdampak</h3>
+          <p class="text-sm card-mint-sub leading-relaxed">
+            Dijual terjangkau lewat <strong>Instagram, TikTok, Shopee, TikTok Shop, & bazar kampus</strong>. Hasilnya mendukung aksi sosial ke <strong>panti asuhan & korban bencana</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DAMPAK SOSIAL & SDGs -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-forest rounded-3xl p-7">
+          <div class="text-4xl font-extrabold text-[#9FE0A2] mb-2">480 Unit</div>
+          <h3 class="text-lg font-bold mb-2">Barang Terselamatkan</h3>
+          <p class="text-sm text-[#E6F4EA] leading-relaxed">
+            Target tahun pertama menyelamatkan ratusan pakaian, perabotan, dan mainan agar tak berakhir sebagai limbah di Banjarmasin.
+          </p>
+        </div>
+
+        <div class="card-forest rounded-3xl p-7">
+          <div class="text-4xl font-extrabold text-[#9FE0A2] mb-2">Rp360 Ribu</div>
+          <h3 class="text-lg font-bold mb-2">Lantai Dana Sosial Tahun 1</h3>
+          <p class="text-sm text-[#E6F4EA] leading-relaxed">
+            Komitmen menyisihkan <strong>min. Rp1.000/barang</strong> sejak penjualan pertama, dan naik menjadi <strong>30% setelah laba positif</strong>.
+          </p>
+        </div>
+
+        <div class="card-forest rounded-3xl p-7">
+          <div class="text-2xl sm:text-3xl font-extrabold text-[#9FE0A2] mb-2">SDGs 1, 8, dan 12</div>
+          <h3 class="text-lg font-bold mb-2">Selaras Tujuan Global</h3>
+          <p class="text-sm text-[#E6F4EA] leading-relaxed">
+            Mendukung pengentasan kemiskinan, pekerjaan layak bagi pengrajin lokal, serta konsumsi dan produksi yang bertanggung jawab.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WORKSHOP "FIX & SELL" -->
+    <section id="workshop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="card-mint rounded-[2rem] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-2xl space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#0C3B2E]/10 text-[#0C3B2E] text-xs font-bold uppercase tracking-wider">Kelas Komunitas</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0C3B2E] tracking-tight">Workshop “Fix &amp; Sell”</h2>
+          <p class="text-base card-mint-sub leading-relaxed">
+            Pian mau belajar memperbaiki pakaian rusak, menambahkan aksen sasirangan kekinian, sampai cara memasarkan barang restorasi secara online? Yuk gabung sesi praktik langsung bersama tim kami!
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <span class="px-4 py-2 rounded-full bg-white/55 text-[#0C3B2E] text-sm font-bold">Biaya Rp75.000 / peserta</span>
+            <span class="px-4 py-2 rounded-full bg-white/55 text-[#0C3B2E] text-sm font-bold">15 peserta / sesi</span>
+          </div>
+        </div>
+
+        <button onclick="openModal('workshopModal')" class="shrink-0 px-8 py-4 rounded-full bg-[#0C3B2E] text-[#D1F2CB] font-extrabold text-sm sm:text-base hover:bg-[#164B3A] transition shadow-xl">
+          Daftar Workshop Sekarang
+        </button>
+      </div>
+    </section>
+
+    <!-- 9. FINAL CTA & FOOTER -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
+      <div class="card-forest rounded-[2rem] p-8 sm:p-12 text-center space-y-6">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          “Merajut harapan baru, bersama-sama.”
+        </h2>
+        <p class="text-[#E6F4EA] max-w-xl mx-auto text-sm sm:text-base">
+          Setiap barang yang Pian beli atau donasikan membantu menjaga lingkungan sekaligus menguatkan aksi sosial di Banjarmasin.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#produk" class="card-mint px-7 py-3.5 rounded-full text-sm font-bold hover:brightness-105 transition">
+            Belanja Koleksi
+          </a>
+          <button onclick="openModal('donateModal')" class="px-7 py-3.5 rounded-full text-sm font-semibold text-white border border-white/40 hover:bg-white/10 transition">
+            Donasikan Barang
+          </button>
+        </div>
+
+        <div class="pt-8 mt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E6F4EA]/80">
+          <p>© 2026 Hanyar Gasan Pian • Banjarmasin, Kalimantan Selatan.</p>
+          <p>WhatsApp: +62 853-46000-2093 • IG: @hanyargasanpian</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL: DETAIL PRODUK -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-forest rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#CCF0C6]/30">
+      <div class="relative">
+        <img id="pmImage" src="" alt="" class="w-full h-56 object-cover">
+        <button onclick="closeModal('productModal')" aria-label="Tutup modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#024542]/80 text-white flex items-center justify-center hover:bg-[#024542]">✕</button>
+        <span id="pmCategory" class="badge-glass absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-semibold"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="pmTitle" class="text-2xl font-extrabold text-white"></h3>
+          <span id="pmPrice" class="card-mint px-3.5 py-1.5 rounded-full text-sm font-extrabold shrink-0"></span>
+        </div>
+        <p id="pmDesc" class="text-sm text-[#E6F4EA] leading-relaxed"></p>
+        <div class="bg-white/10 rounded-2xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#9FE0A2] mb-2">Proses Restorasi &amp; Nilai Sosial</h4>
+          <ul id="pmSteps" class="text-sm text-[#E6F4EA] space-y-1.5 list-disc list-inside"></ul>
+        </div>
+        <button onclick="orderProduct()" class="w-full card-mint py-3.5 rounded-full font-extrabold text-sm hover:brightness-105 transition">
+          Pesan Sekarang via Hanyar Gasan Pian
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM DONASI BARANG -->
+  <div id="donateModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-forest rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#CCF0C6]/30 relative">
+      <button onclick="closeModal('donateModal')" aria-label="Tutup modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
+      <h3 class="text-2xl font-extrabold mb-1">Donasikan Barang</h3>
+      <p class="text-sm text-[#E6F4EA] mb-5">Isi data singkat ini ya Pian, tim kami akan segera mengatur penjemputan atau titik titip.</p>
+      <form id="donateForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Nama Lengkap</label>
+          <input required type="text" placeholder="Contoh: Rina Amalia" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#9FE0A2]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Nomor WhatsApp</label>
+          <input required type="tel" placeholder="0812xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#9FE0A2]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Jenis Barang</label>
+          <select class="w-full px-4 py-2.5 rounded-xl bg-[#103B2E] border border-white/20 text-white focus:outline-none focus:border-[#9FE0A2]">
+            <option>Pakaian Layak Pakai</option>
+            <option>Perabotan / Dekorasi Rumah</option>
+            <option>Boneka / Mainan Anak</option>
+            <option>Kain Sisa / Perca</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Metode Penyerahan</label>
+          <select class="w-full px-4 py-2.5 rounded-xl bg-[#103B2E] border border-white/20 text-white focus:outline-none focus:border-[#9FE0A2]">
+            <option>Titip di Drop Box Kampus</option>
+            <option>Titip di Pos RT/RW Terdekat</option>
+            <option>Minta Jemput Kurir (Banjarmasin)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full card-mint py-3.5 rounded-full font-extrabold text-sm hover:brightness-105 transition mt-2">
+          Kirim Formulir Donasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM WORKSHOP -->
+  <div id="workshopModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-forest rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#CCF0C6]/30 relative">
+      <button onclick="closeModal('workshopModal')" aria-label="Tutup modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
+      <h3 class="text-2xl font-extrabold mb-1">Daftar Workshop “Fix &amp; Sell”</h3>
+      <p class="text-sm text-[#E6F4EA] mb-5">Biaya ±Rp75.000/peserta (termasuk kit jahit & bahan sasirangan). Kuota 15 peserta/sesi.</p>
+      <form id="workshopForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Nama Peserta</label>
+          <input required type="text" placeholder="Contoh: Muhammad Rizky" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#9FE0A2]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Nomor WhatsApp</label>
+          <input required type="tel" placeholder="0852xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#9FE0A2]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#D1F2CB] mb-1">Pilih Sesi</label>
+          <select class="w-full px-4 py-2.5 rounded-xl bg-[#103B2E] border border-white/20 text-white focus:outline-none focus:border-[#9FE0A2]">
+            <option>Sabtu Pagi (09.00 – 12.00 WITA)</option>
+            <option>Minggu Sore (14.00 – 17.00 WITA)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full card-mint py-3.5 rounded-full font-extrabold text-sm hover:brightness-105 transition mt-2">
+          Amankan Kursi Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden max-w-md w-[calc(100%-2rem)]">
+    <div class="card-mint px-5 py-3.5 rounded-2xl shadow-2xl border border-[#0C3B2E]/20 flex items-center gap-3">
+      <span class="w-8 h-8 rounded-full bg-[#0C3B2E] text-[#D1F2CB] flex items-center justify-center shrink-0 text-sm font-bold">✓</span>
+      <p id="toastMessage" class="text-sm font-bold text-[#0C3B2E] leading-snug"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. DATA PRODUK
+    const products = [
+      {
+        id: 'revive-wear',
+        category: 'pakaian',
+        categoryLabel: 'Pakaian',
+        title: 'Revive Wear',
+        price: 'Rp55.000',
+        image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80',
+        desc: 'Kemeja, jaket, dan atasan pilihan yang telah dicuci uap higienis, diperbaiki jahitannya, lalu diberi aksen motif sasirangan estetik.',
+        steps: [
+          'Laundry higienis & sterilisasi uap panas',
+          'Perbaikan kancing, resleting, dan jahitan rapi',
+          'Sentuhan saku / patch sasirangan lokal',
+          'Dilengkapi Impact Tag (QR) & min. Rp1.000 donasi sosial'
+        ]
+      },
+      {
+        id: 'revive-home',
+        category: 'perabotan',
+        categoryLabel: 'Perabotan',
+        title: 'Revive Home',
+        price: 'Rp150.000',
+        image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
+        desc: 'Furnitur kecil dan dekorasi rumah tangga yang dipoles ulang agar kokoh, bersih, dan siap mempercantik ruangan Pian.',
+        steps: [
+          'Pembersihan mendalam & pengamplasan halus',
+          'Pelapisan ulang ramah lingkungan (water-based)',
+          'Pengecekan kekuatan rangka & keamanan',
+          'Dilengkapi Impact Tag (QR) & min. Rp1.000 donasi sosial'
+        ]
+      },
+      {
+        id: 'revive-toys',
+        category: 'boneka',
+        categoryLabel: 'Boneka',
+        title: 'Revive Toys',
+        price: 'Rp40.000',
+        image: 'https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=800&q=80',
+        desc: 'Boneka dan mainan lembut yang dicuci khusus agar bebas debu, dijahit rapi kembali, dan aman untuk teman bermain si kecil.',
+        steps: [
+          'Pencucian lembut antibakteri & pengeringan penuh',
+          'Jahit ulang bagian robek & rapikan isi dakron',
+          'Aksesori pita sasirangan mini',
+          'Dilengkapi Impact Tag (QR) & min. Rp1.000 donasi sosial'
+        ]
+      },
+      {
+        id: 'upcycle-line',
+        category: 'zero-waste',
+        categoryLabel: 'Zero Waste',
+        title: 'Upcycle Line',
+        price: 'Mulai Rp15.000',
+        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+        desc: 'Kreasi kain sisa bebas limbah seperti tas kain (tote bag), pouch serbaguna, dan scrunchie cantik buatan tangan pengrajin lokal.',
+        steps: [
+          'Pemilahan kain perca berkualitas dari proses restorasi',
+          'Pemotongan pola & jahit kuat oleh pengrajin Banjarmasin',
+          'Kombinasi motif modern dan sentuhan sasirangan',
+          'Zero Waste — tidak ada potongan kain yang terbuang'
+        ]
+      }
+    ];
+
+    // 2. DATA IMPACT TAG (QR)
+    const impactData = {
+      '#HGP-W014': {
+        title: '#HGP-W014',
+        item: 'Kemeja Flanel Aksen Sasirangan (Revive Wear)',
+        point: 'Drop Box Kampus ULM Banjarmasin',
+        floor: 'Min. Rp1.000 / barang (30% laba positif)',
+        story: '“Kemeja ini awalnya tersimpan lama di lemari mahasiswa. Setelah dicuci uap higienis dan ditambah saku aksen sasirangan hijau, siap menemani hari kerja atau kuliah Pian!”'
+      },
+      '#HGP-H003': {
+        title: '#HGP-H003',
+        item: 'Rak Kayu Sudut Estetik (Revive Home)',
+        point: 'Penjemputan WhatsApp',
+        floor: 'Min. Rp1.000 / barang (30% laba positif)',
+        story: '“Ditemukan dengan cat yang mulai pudar, rak ini diamplas ulang dan dilapisi pernis ramah lingkungan. Kini kokoh kembali untuk menata buku atau tanaman hias di rumah Pian.”'
+      },
+      '#HGP-T009': {
+        title: '#HGP-T009',
+        item: 'Boneka Beruang Pita Sasirangan (Revive Toys)',
+        point: 'Car Free Day (CFD) Banjarmasin',
+        floor: 'Min. Rp1.000 / barang (30% laba positif)',
+        story: '“Boneka kesayangan yang sudah tak lagi dimainkan. Kini sudah bersih wangi antibakteri, dilengkapi pita sasirangan baru, dan siap jadi teman tidur yang menggemaskan.”'
+      }
+    };
+
+    let selectedProduct = null;
+
+    // 3. RENDER PRODUK
+    function renderProducts(filter = 'semua') {
+      const grid = document.getElementById('productGrid');
+      const filtered = filter === 'semua' ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article onclick="openProductModal('${p.id}')" class="card-mint rounded-3xl overflow-hidden cursor-pointer group hover:-translate-y-1.5 transition duration-300 flex flex-col">
+          <div class="relative overflow-hidden h-48">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0C3B2E]/85 text-[#D1F2CB] text-xs font-semibold backdrop-blur-sm">${p.categoryLabel}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-[#0C3B2E]">${p.title}</h3>
+              <p class="text-sm card-mint-sub mt-1.5 line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#0C3B2E]/15">
+              <span class="font-extrabold text-[#0C3B2E]">${p.price}</span>
+              <span class="text-xs font-bold text-[#0C3B2E] inline-flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                Lihat Detail →
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. FILTER TAB HANDLER
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('badge-glass');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('badge-glass');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // 5. IMPACT TAG (QR) HANDLER
+    document.querySelectorAll('.qr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.qr-btn').forEach(b => b.classList.remove('qr-btn-active'));
+        btn.classList.add('qr-btn-active');
+
+        const data = impactData[btn.dataset.qr];
+        document.getElementById('qrCodeTitle').textContent = data.title;
+        document.getElementById('qrItemName').textContent = data.item;
+        document.getElementById('qrDonationPoint').textContent = data.point;
+        document.getElementById('qrArtisan').textContent = data.artisan;
+        document.getElementById('qrSocialFloor').textContent = data.floor;
+        document.getElementById('qrStory').textContent = data.story;
+      });
+    });
+
+    // 6. MODAL HELPERS
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openProductModal(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      selectedProduct = p;
+      document.getElementById('pmImage').src = p.image;
+      document.getElementById('pmImage').alt = p.title;
+      document.getElementById('pmCategory').textContent = p.categoryLabel;
+      document.getElementById('pmTitle').textContent = p.title;
+      document.getElementById('pmPrice').textContent = p.price;
+      document.getElementById('pmDesc').textContent = p.desc;
+      document.getElementById('pmSteps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
+      openModal('productModal');
+    }
+
+    // Close modal on backdrop click
+    ['productModal', 'donateModal', 'workshopModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // 7. TOAST & TRACKING CODE
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+    }
+
+    function generateTrackingCode(prefix) {
+      const rand = Math.floor(100 + Math.random() * 900);
+      return `#HGP-${prefix}${rand}`;
+    }
+
+    function orderProduct() {
+      const code = generateTrackingCode('ORD');
+      closeModal('productModal');
+      showToast(`Pesanan ${selectedProduct.title} diterima! Kode pelacakan: ${code}`);
+    }
+
+    // Form Submissions
+    document.getElementById('donateForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = generateTrackingCode('DN');
+      e.target.reset();
+      closeModal('donateModal');
+      showToast(`Terima kasih Pian! Donasi tercatat dengan kode pelacakan ${code}.`);
+    });
+
+    document.getElementById('workshopForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = generateTrackingCode('WS');
+      e.target.reset();
+      closeModal('workshopModal');
+      showToast(`Pendaftaran Fix & Sell berhasil! Kode peserta: ${code}.`);
+    });
+
+    // Copy Contact Info
+    function copyContactInfo() {
+      const text = 'Hanyar Gasan Pian (Banjarmasin) | WA: +62 853-4600-2093 | IG: @hanyargasanpian';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Info kontak donatur berhasil disalin ke clipboard!');
+        });
+      } else {
+        showToast('Kontak: WA +62 853-4600-2093 (@hanyargasanpian)');
+      }
+    }
+
+    // 8. MOBILE MENU
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Initial render
+    renderProducts('semua');
+  </script>
+</body>
+</html>
